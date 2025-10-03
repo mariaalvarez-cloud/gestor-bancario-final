@@ -1,7 +1,7 @@
 package com.banco.gestorbancario.controlador;
 
 import com.banco.gestorbancario.entidad.Usuario;
-import com.banco.gestorbancario.servicio.UsuarioServicio;
+import com.banco.gestorbancario.servicio.IUsuarioServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,37 +11,37 @@ import java.util.List;
 @RequestMapping("/usuarios")
 public class UsuarioControlador {
 
-    private final UsuarioServicio usuarioServicio;
+    private final IUsuarioServicio usuarioServicio;
 
-    public UsuarioControlador(UsuarioServicio usuarioServicio) {
+    public UsuarioControlador(IUsuarioServicio usuarioServicio) {
         this.usuarioServicio = usuarioServicio;
     }
 
-    @GetMapping
-    public List<Usuario> obtenerTodos() {
-        return usuarioServicio.obtenerTodos();
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Usuario> obtenerPorId(@PathVariable Long id) {
-        return usuarioServicio.obtenerPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
     @PostMapping
-    public Usuario crear(@RequestBody Usuario usuario) {
-        return usuarioServicio.crear(usuario);
+    public ResponseEntity<Usuario> crearUsuario(@RequestBody Usuario usuario) {
+        return ResponseEntity.ok(usuarioServicio.crearUsuario(usuario));
     }
 
     @PutMapping("/{id}")
-    public Usuario actualizar(@PathVariable Long id, @RequestBody Usuario usuario) {
-        return usuarioServicio.actualizar(id, usuario);
+    public ResponseEntity<Usuario> actualizarUsuario(
+            @PathVariable("id") Long id,
+            @RequestBody Usuario usuario) {
+        return ResponseEntity.ok(usuarioServicio.actualizarUsuario(id, usuario));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        usuarioServicio.eliminar(id);
+    public ResponseEntity<Void> eliminarUsuario(@PathVariable("id") Long id) {
+        usuarioServicio.eliminarUsuario(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Usuario> obtenerUsuarioPorId(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(usuarioServicio.obtenerUsuarioPorId(id));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Usuario>> listarUsuarios() {
+        return ResponseEntity.ok(usuarioServicio.listarUsuarios());
     }
 }

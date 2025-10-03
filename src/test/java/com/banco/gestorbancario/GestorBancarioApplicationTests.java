@@ -8,6 +8,6 @@ class GestorBancarioApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// Esta prueba solo valida que el contexto de Spring arranca sin errores
 	}
-
 }

@@ -3,18 +3,21 @@ package com.banco.gestorbancario.entidad;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "cuentas")
 public class CuentaBancaria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true)
     private String numeroCuenta;
 
-    private Double saldo;
+    @Column(nullable = false)
+    private Double saldo = 0.0;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
     // Getters y Setters

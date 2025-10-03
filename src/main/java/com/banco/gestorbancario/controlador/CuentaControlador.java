@@ -1,7 +1,7 @@
 package com.banco.gestorbancario.controlador;
 
 import com.banco.gestorbancario.entidad.CuentaBancaria;
-import com.banco.gestorbancario.servicio.CuentaServicio;
+import com.banco.gestorbancario.servicio.ICuentaServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,34 +11,40 @@ import java.util.List;
 @RequestMapping("/cuentas")
 public class CuentaControlador {
 
-    private final CuentaServicio cuentaServicio;
+    private final ICuentaServicio cuentaServicio;
 
-    public CuentaControlador(CuentaServicio cuentaServicio) {
+    public CuentaControlador(ICuentaServicio cuentaServicio) {
         this.cuentaServicio = cuentaServicio;
     }
 
-    @GetMapping("/usuario/{usuarioId}")
-    public List<CuentaBancaria> obtenerCuentasPorUsuario(@PathVariable Long usuarioId) {
-        return cuentaServicio.obtenerCuentasPorUsuario(usuarioId);
-    }
-
+    // Crear cuenta asociada a un usuario existente
     @PostMapping("/usuario/{usuarioId}")
-    public CuentaBancaria crearCuenta(@PathVariable Long usuarioId, @RequestBody CuentaBancaria cuenta) {
-        return cuentaServicio.crearCuenta(usuarioId, cuenta);
+    public ResponseEntity<CuentaBancaria> crearCuenta(
+            @RequestBody CuentaBancaria cuenta,
+            @PathVariable("usuarioId") Long usuarioId) {
+        return ResponseEntity.ok(cuentaServicio.crearCuenta(cuenta, usuarioId));
     }
 
-    @PostMapping("/{cuentaId}/depositar")
-    public ResponseEntity<CuentaBancaria> depositar(@PathVariable Long cuentaId, @RequestParam double monto) {
-        return ResponseEntity.ok(cuentaServicio.depositar(cuentaId, monto));
+    @PutMapping("/{id}")
+    public ResponseEntity<CuentaBancaria> actualizarCuenta(
+            @PathVariable("id") Long id,
+            @RequestBody CuentaBancaria cuenta) {
+        return ResponseEntity.ok(cuentaServicio.actualizarCuenta(id, cuenta));
     }
 
-    @PostMapping("/{cuentaId}/retirar")
-    public ResponseEntity<?> retirar(@PathVariable Long cuentaId, @RequestParam double monto) {
-        try {
-            CuentaBancaria cuenta = cuentaServicio.retirar(cuentaId, monto);
-            return ResponseEntity.ok(cuenta);
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarCuenta(@PathVariable("id") Long id) {
+        cuentaServicio.eliminarCuenta(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CuentaBancaria> obtenerCuentaPorId(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(cuentaServicio.obtenerCuentaPorId(id));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<CuentaBancaria>> listarCuentas() {
+        return ResponseEntity.ok(cuentaServicio.listarCuentas());
     }
 }
