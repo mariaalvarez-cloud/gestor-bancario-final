@@ -17,33 +17,34 @@ public class TransaccionControlador {
         this.transaccionServicio = transaccionServicio;
     }
 
+    // ✅ Depósito
     @PostMapping("/deposito/{cuentaId}")
-    public ResponseEntity<Transaccion> realizarDeposito(
-            @PathVariable("cuentaId") Long cuentaId,
-            @RequestParam("monto") Double monto) {
+    public ResponseEntity<Transaccion> realizarDeposito(@PathVariable Long cuentaId, @RequestParam Double monto) {
         return ResponseEntity.ok(transaccionServicio.realizarDeposito(cuentaId, monto));
     }
 
+    // ✅ Retiro
     @PostMapping("/retiro/{cuentaId}")
-    public ResponseEntity<Transaccion> realizarRetiro(
-            @PathVariable("cuentaId") Long cuentaId,
-            @RequestParam("monto") Double monto) {
+    public ResponseEntity<Transaccion> realizarRetiro(@PathVariable Long cuentaId, @RequestParam Double monto) {
         return ResponseEntity.ok(transaccionServicio.realizarRetiro(cuentaId, monto));
     }
 
+    // ✅ Transferencia
     @PostMapping("/transferencia")
     public ResponseEntity<Transaccion> realizarTransferencia(
-            @RequestParam("cuentaOrigenId") Long cuentaOrigenId,
-            @RequestParam("cuentaDestinoId") Long cuentaDestinoId,
-            @RequestParam("monto") Double monto) {
+            @RequestParam Long cuentaOrigenId,
+            @RequestParam Long cuentaDestinoId,
+            @RequestParam Double monto) {
         return ResponseEntity.ok(transaccionServicio.realizarTransferencia(cuentaOrigenId, cuentaDestinoId, monto));
     }
 
+    // ✅ Consultar transacción
     @GetMapping("/{id}")
-    public ResponseEntity<Transaccion> obtenerTransaccionPorId(@PathVariable("id") Long id) {
+    public ResponseEntity<Transaccion> obtenerTransaccionPorId(@PathVariable Long id) {
         return ResponseEntity.ok(transaccionServicio.obtenerTransaccionPorId(id));
     }
 
+    // ✅ Listar todas
     @GetMapping
     public ResponseEntity<List<Transaccion>> listarTransacciones() {
         return ResponseEntity.ok(transaccionServicio.listarTransacciones());

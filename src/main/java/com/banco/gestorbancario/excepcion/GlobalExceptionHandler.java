@@ -42,12 +42,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorRespuesta> manejarTransaccionNoValida(TransaccionNoValidaException ex, HttpServletRequest request) {
         ErrorRespuesta error = new ErrorRespuesta(
                 LocalDateTime.now(),
-                HttpStatus.BAD_REQUEST.value(),
-                "Bad Request",
+                HttpStatus.CONFLICT.value(),
+                "Conflict",
                 ex.getMessage(),
                 request.getRequestURI()
         );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
 
     @ExceptionHandler(Exception.class)

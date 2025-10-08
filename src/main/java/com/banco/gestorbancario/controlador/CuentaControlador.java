@@ -17,32 +17,34 @@ public class CuentaControlador {
         this.cuentaServicio = cuentaServicio;
     }
 
-    // Crear cuenta asociada a un usuario existente
+    // ✅ Crear cuenta asociada a un usuario existente
     @PostMapping("/usuario/{usuarioId}")
-    public ResponseEntity<CuentaBancaria> crearCuenta(
-            @RequestBody CuentaBancaria cuenta,
-            @PathVariable("usuarioId") Long usuarioId) {
+    public ResponseEntity<CuentaBancaria> crearCuenta(@RequestBody CuentaBancaria cuenta, @PathVariable Long usuarioId) {
         return ResponseEntity.ok(cuentaServicio.crearCuenta(cuenta, usuarioId));
     }
 
+    // ⚠️ Edición deshabilitada: el saldo solo cambia mediante transacciones
+    /*
     @PutMapping("/{id}")
-    public ResponseEntity<CuentaBancaria> actualizarCuenta(
-            @PathVariable("id") Long id,
-            @RequestBody CuentaBancaria cuenta) {
+    public ResponseEntity<CuentaBancaria> actualizarCuenta(@PathVariable Long id, @RequestBody CuentaBancaria cuenta) {
         return ResponseEntity.ok(cuentaServicio.actualizarCuenta(id, cuenta));
     }
+    */
 
+    // ✅ Eliminar cuenta (solo si no tiene transacciones)
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarCuenta(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> eliminarCuenta(@PathVariable Long id) {
         cuentaServicio.eliminarCuenta(id);
         return ResponseEntity.noContent().build();
     }
 
+    // ✅ Consultar cuenta
     @GetMapping("/{id}")
-    public ResponseEntity<CuentaBancaria> obtenerCuentaPorId(@PathVariable("id") Long id) {
+    public ResponseEntity<CuentaBancaria> obtenerCuentaPorId(@PathVariable Long id) {
         return ResponseEntity.ok(cuentaServicio.obtenerCuentaPorId(id));
     }
 
+    // ✅ Listar cuentas
     @GetMapping
     public ResponseEntity<List<CuentaBancaria>> listarCuentas() {
         return ResponseEntity.ok(cuentaServicio.listarCuentas());
